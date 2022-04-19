@@ -1,10 +1,8 @@
-Welcome to the MessMod wiki!
-Welcome to the MessMod wiki!
-# MessMod
+# Welcome to the MessMod wiki!
 
-![](media/header.png)
+![](media/MessMod.png)
 
-A Minecraft mod that contains many features ranging from world 
+MessMod is a Minecraft mod that contains many features ranging from world 
 manipulation and information providing to bug fixes and so on, allowing 
 you to take more control of the game, see more information, and do some 
 work easier.
@@ -24,21 +22,21 @@ In other languages:
 
 ## Features
 
-### [Features](Features.md)
+#### [Commands](Commands.md)
 
-### [Options](Options.md)
+#### [Options](Options.md)
 
-### [Key Binds](Key-Binds.md)
+#### [Renders](Renders.md)
 
-### [Renders](Renders.md)
+#### [Misc](Misc.md)
 
-### [Tool Items](Tool-Items.md)
+## Demos & Tutorials
 
-### [HUD Lines](HUD-Lines.md)
+#### [Record some information about an entity and save it](Entity-Logger-Demo.md)<font color=#FF0000>**[WIP]**</font>
 
-### [Misc](Misc.md)
+#### [Test an ender pearl cannon easier](Pearl-Cannon-Testing.md)<font color=#FF0000>**[WIP]**</font>
 
-## Notice:
+## Notice
 
 - The mod is still in development, some feature is not available or buggy, please tell me if you find something wrong. 
 - Dedicated servers are not supported currently, so only use the mod in single-player mode or a LAN server. 
