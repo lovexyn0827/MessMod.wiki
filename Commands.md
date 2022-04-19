@@ -1,4 +1,4 @@
-### Commands
+# Commands
 
 Names of arguments are wrapped by pointy semicolons, and optional components are wrapped by squared semicolons.
 
