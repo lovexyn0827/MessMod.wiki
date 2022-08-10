@@ -28,6 +28,8 @@ In other languages:
 
 #### [Renders](Renders.md)
 
+#### [Accessing Path](Accessing-Path.md)
+
 #### [Misc](Misc.md)
 
 ## Demos & Tutorials

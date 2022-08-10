@@ -130,14 +130,14 @@ There are five types of bounding boxes (or block shapes) of blocks, they are:
 
 - OUTLINE shape, the same as the vanilla bounding box displayed when a block is targeted. Used to determine which block the player is looking at.
 - COLLISION shape, the one used in collision checks and movement restrictions.
-- SIDES shape, in calculations like if a button can stay on the upper surface of a block. Most blocks have a SIDES shape that is exactly the same as the collision shape, but there are three exceptions:
+- SIDES shape, used in calculations like if a button can stay on the upper surface of a block. Most blocks have a SIDES shape that is exactly the same as the collision shape, but there are three exceptions:
 
   - Leave, SIDES shapes of them are empty;
 
   - Snow layers, their SIDES shapes are the same as their OUTLINE shapes;
 
-  - Soul sand, their SIDES shapes are full one block by one block by one block cube.
-- VISUAL shape, just used in rendering. Most blocks have a SIDES shape that is exactly the same as the collision shape, but there are five exceptions:
+  - Soul sand, their SIDES shape is a full one block by one block by one block cube.
+- VISUAL shape, just used in rendering. Most blocks have a VISUAL Shape that is exactly the same as the collision shape, but there are five exceptions:
   - Fence, their VISUAL shapes are the same as their OUTLINE shape;
   - Snow layers, their VISUAL shapes are the same as their OUTLINE shapes, too;
   - Soul sand, their VISUAL shapes are full one block by one block by one block cube;

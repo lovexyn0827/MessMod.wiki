@@ -113,7 +113,7 @@ Check if the direction-ed line segment whose two vertexes are given in the comma
 
 Example: 
 
-![1650341159537](O:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\1650341159537.png)
+![1650341159537](N:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\1650341159537.png)
 
 ##### `/repeat <times> <feedbacks> ...` 
 
