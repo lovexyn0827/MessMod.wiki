@@ -4,11 +4,7 @@
 
 ## I. 概览
 
-An accessing path is a sequence of code, written within a single line, describing how some values like contents of fields are obtained from an given object step by step and ultimately give you a final result. Working with the accessing path, many complex reading (writing is also partly supported) operations are possible to be performed via commands, without any modification to the source code of the game. 
-
 Accessing Path是一串不超过一行的，用于描述如何从一个给定的起始对象中获取一系列像字段内容这样的数据并得到一个最终结果的代码。Accessing Path使得在不对游戏源代码进行进一步修改的前提下通过命令进行复杂的数据读取操作成为了可能。
-
-Here is some simple examples: 
 
 下面是一些例子
 
@@ -31,11 +27,7 @@ Here is some simple examples:
 
 ## II. 节点
 
-Probably, you have noticed that the accessing path in these examples above are composed of several smaller paths, joined by some dots. Yes, you are right, and actually, nearly all accessing paths are composed this way, and these parts are called "nodes" in this page.
-
-可能您已经注意到上面例子中的Accessing Path似乎是由以“.”连接的几个片段组成的，事实正是如此，几乎所有的Accessing Path都有类似的结构，另外，在这里那些片段的正式名称为节点。
-
-Currently, there are 8 types of nodes available in accessing paths, as described below: 
+可能您已经注意到上面例子中的Accessing Path似乎是由以“.”连接的几个片段组成的，事实正是如此，几乎所有的Accessing Path都有类似这样的结构，另外，在这里那些片段的正式名称为节点。
 
 如下表所示，目前可用的节点共有8种：
 
@@ -50,54 +42,56 @@ Currently, there are 8 types of nodes available in accessing paths, as described
 | `identityHash`                                               | 给定对象的哈希值，固定以`Object.hashcode()`方法中的规则生成。 |
 | `x`, `y`, or `z`                                             | 给定向量（包括`Vec3d`, `Vec3i`, `BlockPos`和`ChunkPos`）的一个分量，或者一个实体或方块实体的坐标。 |
 
-During running, nodes in paths are processed from left to right, that is, the output of a node is the input of its neighbor on its right (if exists).
+在运行的过程中，各节点会以从左到右的顺序被处理，即，一个节点的输出会被作为其右边紧邻的节点的输入（若有）。
 
-在运行的过程中，
+每个节点都有一个输出类型和对输入的一系列要求，基于这一点可以构建一个简单的Accessing Path校验系统。这样，实际上很有可能无效的Accessing Path在解析阶段就会被检验出来而不会进一步执行。但是，目前这一系统存在一些Bug且可能驳回一些实际上有效的Accessing Path，所以它目前默认被禁用，如果要启用它，可以将选项 `strictAccessingPathParsing` 设为true。
 
-Each node has a output type and a set of requirements on the input, so based on them, there is a simple validation system. With this system, accessing paths which are likely to fail can fail fast in the parsing phase. However, the system is buggy and rejects some actually valid paths by now, so it is disabled by default. To enable it, please set the option `strictAccessingPathParsing` to true.
+## III. 字面值
 
-## III. Literals
+字面值是一个用做Map的键或方法参数的对象的字符串表示。
 
-Literals are a string representations of objects used as the key of Maps or the argument of methods.
+| Parsed to              | 格式                                                     |
+| ---------------------- | -------------------------------------------------------- |
+| `String`（字符串）     | 一个被括起来的字符串，如`"内容"`                         |
+| 枚举常量               | `E+常量名`，如 `E+MAIN_HAND`                             |
+| 静态字段值             | `S+类名#字段`，如 `S+net/minecraft/util/math/Vec3d#ZERO` |
+| `BlockPos`（方块坐标） | `[x,y,z]`                                                |
+| null                   | `null`                                                   |
+| `Integer`（32位整数）  | 如`123`和 `-2022`                                        |
 
-| Parsed to            | Format                                                       |
-| -------------------- | ------------------------------------------------------------ |
-| `String`             | `"content"`, some quoted characters                          |
-| Enumeration constant | `E+ENUM_NAME`, like `E+MAIN_HAND`                            |
-| Static field         | `S+Class#Field`, like `S+net/minecraft/util/math/Vec3d#ZERO` |
-| `BlockPos`           | `[x,y,z]`                                                    |
-| null                 | `null`                                                       |
-| `Integer`            | `123`, `-2022`, etc.                                         |
+## IV. 初始化
 
-## IV. Initialization
+一个新创建的Accessing Path必须经过初始化才可以被使用。通常，初始化包括将字段名和方法解析为具体的`Member`实例、解析并捕获静态字段以及确定每个节点的确切输出类型。
 
-A newly created accessing path has to be initialized before it is ready to be used. Usually, initialization involves resolving the names of fields and methods into concrete `Member` instances, parsing or capturing literals, and determining the exact output type of each node.
+目前共有三种初始化策略：
 
-There are there initializing strategies available: 
+- 旧版本模式（LEGACY）：每个Accessing Path只在第一次被使用时进行初始化，然后这一结果用于访问后续的所有输入对象 
+- 标准模式（STANDARD）：Accessing Path会对每个不同对象进行初始化，然后结果会被缓存直到相应对象被清理
+- 严格模式（STRICT）：Accessing Path每次被使用时都会重新进行初始化。
 
-- **Legacy strategy**: Accessing paths are only initialized once for its first input, then the result, including the resolved `Member` instances, will be used to access all subsequent inputs.
-- **Standard strategy**: Accessing paths are parsed for every different inputs , and the parsed copies are cached until the inputs are discarded by the garbage collector.
-- **Strict Strategy**: Accessing paths are reinitialized each time they are used.
+正如您可能预料到的，从前往后，这三种策略的可靠性，灵活性和Accessing Path行为的一致性逐渐提高，同时性能也在下降。根据您的需求，您可以通过选项 `accessingPathInitStrategy`来设定合适的策略。
 
-As you may expect, from the first to the last one, the reliability, flexibility and consistence of the behaviors of accessing paths are increasing, while the performance drops. Depending on the need, you can switch between these strategies via option `accessingPathInitStrategy`.
+## V. 异常处理
 
-## V. Exception & Errors
+所有在使用Accessing Path的过程中直接产生的异常都会被`AccessingFailureException`再次或多次封装，同时问题所在的节点和问题的大致原因（如果可以推测）也会被保存。
 
-All exceptions arising from using accessing paths are wrapped with an `AccessingFailureException`, along with which node it is from and its cause (if referrable).
-
-If the exception have arose from using commands like `/entityfield`, you will see a descriptive message like this:
+如果问题发生在执行像`/entityfield`这样的指令的过程中，您会看到类似于下面的一条描述性的错误提示：
 
 > The value associated with the given key is not found! (in node #3, "<E+NEGATIVE>")
 
-But for obvious reasons, the message are shortened in HUDs and entity logs, in the form of `CAUSE@NODE_NUM`, like `NULL@1`, indicating a `NullPointException` was thrown from the second node, possibly because the output of the first node is null.
+或者（如果设置了语言的话）
 
-| Abbreviation            | Cause                                                        |
-| ----------------------- | ------------------------------------------------------------ |
-| `NO_FIELD`, `NO_METHOD` | The specified member couldn't be found                       |
-| `NO_KEY`                | No value has been associated with the given key              |
-| `OUT_OF_BOUND`          | The index is out of bound                                    |
-| `NULL`                  | Null pointer exception                                       |
-| `INVOKE_FAIL`           | The method invocation failed, possibly because it threw an Exception |
-| BAD_INPUT               | The output of the last node is not suitable                  |
-| ERROR                   | Unexpected error                                             |
+> 与给定的键关联的值未被找到(in node #3, "<E+NEGATIVE>")
+
+处于一些明显的原因，这种消息在HUD和实体数据日志中会被简化为`原因@节点序号`的格式，像`NULL@1`表示处理第二个节点时出现了空指针异常（可能是由于第一个节点输出为null）。
+
+| 缩写                    | 错误原因                                 |
+| ----------------------- | ---------------------------------------- |
+| `NO_FIELD`, `NO_METHOD` | 指定的字段或方法无法被找到               |
+| `NO_KEY`                | 没有与给定的键相关联的值                 |
+| `OUT_OF_BOUND`          | 索引越界                                 |
+| `NULL`                  | 空指针异常                               |
+| `INVOKE_FAIL`           | 方法调用失败，很可能是目标方法抛出了异常 |
+| BAD_INPUT               | 上一个节点的输出不合适                   |
+| ERROR                   | Unexpected error                         |
 
