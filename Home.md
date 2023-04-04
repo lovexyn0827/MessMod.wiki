@@ -11,7 +11,7 @@ Just like what the name says, the Mod contains functions in many fields, therefo
 
 In other languages:
 
-[简体中文](zh_cn/Home.md)
+[简体中文](https://github.com/lovexyn0827/MessMod/blob/master/README_zh_cn.md)
 
 ## Requirements
 
