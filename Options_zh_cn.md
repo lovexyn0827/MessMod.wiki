@@ -18,6 +18,14 @@
 
 默认值：`STANDARD`
 
+##### `allowSelectingDeadEntities`
+
+允许目标选择器`@e`选中死亡的实体
+
+可能取值：`true`或`false`
+
+默认值：`false`
+
 ##### `allowTargetingSpecialEntities`
 
 允许玩家将光标对准物品、雪球和箭矢等实体以获取相应的指令建议
@@ -175,6 +183,14 @@ TNT可以被玩家的攻击杀死
 ##### `disableChunkLoadingCheckInCommands`
 
 禁用指令中对方块是否被加载的检查
+
+可能取值：`true`或`false`
+
+默认值：`false`
+
+##### `disableEnchantCommandRestriction`
+
+移除`/enchant`中对附魔等级与附魔兼容性的检查
 
 可能取值：`true`或`false`
 

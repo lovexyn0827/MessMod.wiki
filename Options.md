@@ -18,6 +18,14 @@ Available values:
 
 Default value: `STANDARD`
 
+##### `allowSelectingDeadEntities`
+
+Allow entity selector `@e` dead entities.
+
+Available values: `true` / `false`
+
+Default value: `false`
+
 ##### `allowTargetingSpecialEntities`
 
 Allow the player to target entities like items, snowballs and arrows, enabling command suggestions for them.
@@ -175,6 +183,14 @@ Default value: `false`
 ##### `disableChunkLoadingCheckInCommands`
 
 As the name says, you can fill some blocks in unloaded chunks.
+
+Available values: `true` / `false`
+
+Default value: `false`
+
+##### `disableEnchantCommandRestriction`
+
+Remove the restriction on enchantment level and compatibility from `/enchant`.
 
 Available values: `true` / `false`
 

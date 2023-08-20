@@ -62,4 +62,4 @@ In other languages:
 
 Initially, I started this mod in Feb 2021 to do some researches on the motion of entities, thus the HUDs, bounding box renderer, tool items and command `/entityfield` was the earliest features of this mod. Later, more features were introduced gradually if they were needed.
 
-After April 2022, I speeded up the development of the mod, much more features were added while many previously added ones was completely refactored. By 2023/08/20, 28 commands, 68 options (or rules) and 9 renderers had been available.
+After April 2022, I speeded up the development of the mod, much more features were added while many previously added ones was completely refactored. By 2023/08/20, 28 commands, 70 options (or rules) and 9 renderers had been available.
