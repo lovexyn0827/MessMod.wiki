@@ -2,23 +2,26 @@
 
 ## Entity information HUD
 
-There are three types of entity information HUD, that is: 
+![](media/HUD-demo.png)
+
+There are four types of entity information HUD, that is: 
 
 - Targeted entity information HUD
 - Server-side player information HUD
 - Client-side player information HUD
+- Entity information sidebar
 
-By default, the data in the HUD is updated every tick, to be exact, for the client-side player information HUD, the data update is performed at the end of the `MinecraftClient.tick()` method, and for the other two HUDs, the update is performed at the end of `MinecraftServer.tick()`. The ability to choose another time for the update may be introduced in later versions.
+By default, the data in the HUDs is updated every tick, to be exact, for the client-side player information HUD, the data update is performed at the end of the `MinecraftClient.tick()` method, and for the other two HUDs, the update is performed at the end of `MinecraftServer.tick()`. It is also possible to use `/hud` to add custom lines with a configurable updating phase to the HUDs.
 
-![](media/HUD-demo.png)
+Entity information sidebar is a HUD binding with a concrete field of a specified entity. You may add lines to the sidebar with command `/entitysidebar`, where specifing a time to update the sidebar and using accessing paths are also supported.
 
 #### Key Binds
 
-**F3 + E**: Toggle the targeted entity information HUD
+**F3 + E**: Toggle the targeted entity information HUD.
 
-**F3 + M**: Toggle the client-side player information HUD
+**F3 + M**: Toggle the client-side player information HUD. The key bind conflicts with the default configurationof Liteschema, so setting it to another key manually is required.
 
-**F3 + S**: Toggle the server-side player information HUD
+**F3 + S**: Toggle the server-side player information HUD.
 
 #### Predefined Data
 
@@ -68,7 +71,7 @@ By default, the data in the HUD is updated every tick, to be exact, for the clie
 
 **`Wet`**: Some parts of the entity are in the water.
 
-**`Sbm`**: The entity is seen as fully submerged in water by the game. <font color=#FF0000>**[WIP]**</font>
+**`Sbm`**: The entity is seen as fully submerged in water by the game. 
 
 **`Sp`**: Sprinting.
 
@@ -106,9 +109,9 @@ A tool which lets you know where entities actually are.
 
 Don't always believe the rendered entity or the hitboxes provided by F3 + B because they are adjusted by the client to make movements smoother and don't "keep up with" the server-side when the entity is moving. The faster the entity is moving, the more significant problem will be. For example, TNT entities that have just come out from a cannon could fly at a very high speed, usually more than 50 meters per gametick, then the distance between the rendered TNT entities and the real ones could be more than tens of meters.
 
-Sometimes vanilla hitboxes could even be missing if the server has experienced a very long tick but the client hasn't. Maybe you have tried to fill 10000 TNTs and then ignite one of them, then, after the great FPS drop, you may see the explosions come from nothing but the air. But actually, on the server, the TNTs did exist in the place where their explosions take place.
+Sometimes vanilla hitboxes of TNT entities could even be missing if the server has experienced a very long tick but the client hasn't. Maybe you have tried to fill 10000 TNTs and then ignite one of them, then, after the great FPS drop, you may see the explosions come from nothing but the air. But actually, on the server, the TNTs did exist in the place where their explosions take place.
 
-In one word, the rendering glitch is happing everywhere in Minecraft. In most situations, the glitch doesn't matter at all, but in redstone machine making, especially in TNT compressors making, it could be quite annoying. When you try to place a block when the ticking is frozen, the attempt may be refused by the server for seemingly no reason, because a TNT entity is there but it is rendered a few blocks away. Or even worse, if the TNT duplicator array is so large that a single server-side tick can take seconds to complete, the TNT may lose synchronization and be removed by the client earlier than supposed, you may see TNTs fall straight and then disappear, and then, explosions come from nothing.
+In one word, the rendering glitch is happing everywhere in Minecraft. In most situations, the glitch doesn't matter at all, but in redstone machine making, especially in TNT compressors designing, it could be quite annoying. When you try to place a block when the ticking is frozen, the attempt may be refused by the server for seemingly no reason, because a TNT entity is there but it is rendered a few blocks away. Or even worse, if the TNT duplicator array is so large that a single server-side tick can take seconds to complete, the TNT may lose synchronization and be removed by the client earlier than supposed, you may see TNTs fall straight and then disappear, and then, explosions come from nothing.
 
 ![](media/server-synced-box-demo-0.png)
 
@@ -154,3 +157,9 @@ Display the redstone signal level of the targeted redstone gate (i.e. repeaters 
 ![](media/redstone-gate-demo.png)
 
 If there is no redstone dust in a comparator chain, it is not so easy to check the output of comparators, especially when the arrangement of the wire is complicated, so this tool was introduced.
+
+## Chunk loading states
+
+Display the loading state of chunks. Entity processing chunks, lazy load chunks and other chunks have a cube, with a color of red, green and grey, displayed on the top of its center. Requires enabling `chunkLoadingInfoRenderer` and holding a nautilus shell.
+
+![](media/chunk-loading-status.png)
