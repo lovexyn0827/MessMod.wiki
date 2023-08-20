@@ -11,7 +11,7 @@ Just like what the name says, the Mod contains functions in many fields, therefo
 
 In other languages:
 
-[简体中文](Home_zh_cn.md)
+[简体中文](Home_zh_cn)
 
 ## Highlights
 
@@ -35,21 +35,21 @@ In other languages:
 
 ## Features
 
-#### [Commands](Commands.md)
+#### [Commands](Commands)
 
-#### [Options](Options.md)
+#### [Options](Options)
 
-#### [Renders](Renderers.md)
+#### [Renders](Renderers)
 
-#### [Accessing Path](Accessing-Path.md)
+#### [Accessing Path](Accessing-Path)
 
-#### [Misc](Misc.md)
+#### [Misc](Misc)
 
 ## Demos & Tutorials
 
-#### [Record some information about an entity and save it](Entity-Logger-Demo.md)<font color=#FF0000>**[WIP]**</font>
+#### [Record some information about an entity and save it](Entity-Logger-Demo)<font color=#FF0000>**[WIP]**</font>
 
-#### [Test an ender pearl cannon easier](Pearl-Cannon-Testing.md)<font color=#FF0000>**[WIP]**</font>
+#### [Test an ender pearl cannon easier](Pearl-Cannon-Testing)<font color=#FF0000>**[WIP]**</font>
 
 ## Notice
 

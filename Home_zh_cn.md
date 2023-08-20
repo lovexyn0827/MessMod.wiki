@@ -9,7 +9,7 @@
 正如其名字中所说，这个Mod包含了很多方面的功能（世界控制，信息显示，特性更改以及一些Bug修复等），有些还是随便写的，非常乱，就连代码风格也很乱。
 
 其他语言： 
-[English](/Home.md)  
+[English](Home)  
 
 ## 特色功能
 
@@ -33,15 +33,15 @@
 
 ## 完整特性列表
 
-### [命令](Commands_zh_cn.md)
+### [命令](Commands_zh_cn)
 
-### [选项](Options_zh_cn.md)
+### [选项](Options_zh_cn)
 
-### [渲染器](Renderers_zh_cn.md)
+### [渲染器](Renderers_zh_cn)
 
-### [Accessing Path](Accessing Path_zh_cn.md)
+### [Accessing Path](Accessing Path_zh_cn)
 
-### [杂项](Misc_zh_cn.md)
+### [杂项](Misc_zh_cn)
 
 ## 注意事项
 
