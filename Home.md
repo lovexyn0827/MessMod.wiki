@@ -33,13 +33,6 @@ In other languages:
 - Minecraft 1.16.4/1.16.5/1.17.1/1.18.2
 - Everything the Minecraft requires. 
 
-## Requirements
-
-- Fabric Loader 0.7.4+. 
-- The fabric-carpet by gnembon. (Strongly recommended, but not necessary) 
-- Minecraft 1.16.4 or 1.16.5. 
-- Everything Minecraft 1.16.x requires. 
-
 ## Features
 
 #### [Commands](Commands.md)
