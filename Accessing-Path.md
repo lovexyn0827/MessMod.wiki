@@ -30,7 +30,7 @@ Here is some simple examples:
 
 Probably, you have noticed that the accessing path in these examples above are composed of several smaller parts, joined by some dots. Yes, you are right, and actually, nearly all accessing paths are composed this way, and these parts are called "nodes" here.
 
-Currently, there are 8 types of nodes available in accessing paths, as described below: 
+Currently, there are 12 types of nodes available in accessing paths, as described below: 
 
 | Notation                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
