@@ -4,13 +4,13 @@ As one of the most powerful and possibly the most difficult part of this Mod, th
 
 ## I. Overview
 
-An accessing path is a sequence of code, written within a single line, describing how some values like contents of fields are obtained from an given object step by step and ultimately give you a final result. Working with the accessing path, many complex reading (writing is also partly supported) operations are possible to be performed via commands, without any modification to the source code of the game. 
+An accessing path is a sequence of code, written within a single line, describing how some values like contents of fields are obtained from a given object step by step and ultimately give you a final result. Working with the accessing path, many complex reading (writing is also partly supported) operations are possible to be performed via commands, without any modification to the source code of the game. 
 
-Here is some simple examples: 
+Here are some simple examples: 
 
 - The first element in field `pistonMovementDelta`
   - `!pistonMovementDelta.[0]`
-- The velocity on the x axis of the second passenger of the given entity
+- The velocity on the x-axis of the second passenger of the given entity
   - `!passenger.[1].velocity.x`
   - or `!passenger.[1].velocity.getX()`
   - or `!passenger.[1].velocity.!x`
@@ -30,7 +30,7 @@ Here is some simple examples:
 
 Probably, you have noticed that the accessing path in these examples above are composed of several smaller parts, joined by some dots. Yes, you are right, and actually, nearly all accessing paths are composed this way, and these parts are called "nodes" here.
 
-Currently, there are 12 types of nodes available in accessing paths, as described below: 
+Currently, there are 13 types of nodes available in accessing paths, as described below: 
 
 | Notation                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -44,12 +44,13 @@ Currently, there are 12 types of nodes available in accessing paths, as describe
 | `x`, `y`, or `z`                                             | A component of the given Vector (including `Vec3d`, `Vec3i`, `BlockPos`, and `ChunkPos`), or the coordination of the given entity or block entity. |
 | `class`                                                      | The class of the last input.                                 |
 | `(package/Class)`                                            | Cast the input as `package/Class`.                           |
-| `>package/Class::method`、 `>package/Class::method<argNum>(args)`或 `>package/Class::method<desc>(args)` | The return value of a method, but the method needn't be one of the last input's methods. If the first format is used, a method with the given name and a single parameter will be selected; when the method is invoked, the input will serve as the argument, and if the method is not static, the nethod will be invoked on the input. The meaning of the other two formats are similar to method node, but special literal `_` representing the input itself is allowed in the argument list. |
-| `nodeName`                                                   | The output of a custom node. Custom node is per-se a named  accessing path, which can be defined with `/accessingpath`。 |
+| `>package/Class::method`、 `>package/Class::method<argNum>(args)`或 `>package/Class::method<desc>(args)` | The return value of a method, but the method needn't be one of the last input's methods. If the first format is used, a method with the given name and a single parameter will be selected; when the method is invoked, the input will serve as the argument, and if the method is not static, the method will be invoked on the input. The meaning of the other two formats is similar to the method node, but special literal `_` representing the input itself is allowed in the argument list. |
+| `nodeName`                                                   | The output of a custom node. Custom node is per se a named accessing path, which can be defined with `/accessingpath`。 |
+| `*literalNotation`                                           | The value of a literal. Note that if we use literal nodes somewhere, the output of nodes followed by it will be ignored completely. |
 
 During running, nodes in paths are processed from left to right, that is, the output of a node is the input of its neighbor on its right (if any).
 
-Each node has a output type and a set of requirements on the input, so based on them, there is a simple validation system. With this system, accessing paths which are likely to fail can fail fast in the parsing phase. However, the system is buggy and rejects some actually valid paths by now, so it is disabled by default. To enable it, please set the option `strictAccessingPathParsing` to true.
+Each node has an output type and a set of requirements on the input, so based on them, there is a simple validation system. With this system, accessing paths which are likely to fail can fail fast in the parsing phase. However, the system is buggy and rejects some actually valid paths by now, so it is disabled by default. To enable it, please set the option `strictAccessingPathParsing` to true.
 
 ## III. Literals
 
@@ -65,10 +66,11 @@ Literals are string representations of objects used as the key of Maps or the ar
 | `BlockPos`           | `[x,y,z]`, where x, y and z should be integers.              |
 | null                 | `null`                                                       |
 | `Integer`            | `123`, `-2022`, etc.                                         |
-| `Long`（64位整数）        | 如`123L`和`-20230820L`                                   |
-| `Float`（单精度浮点数）   | 如`-123F`、`2023.0820F`、`+Infinity`、`NaN`              |
-| `Double`（双精度浮点数）  | 如`-123D`、`2023.0820D`、`+Infinity`、`NaN`              |
+| `Long` (64 bit integer) | `123L` or `-20230820L`                              |
+| `Float` | `-123F`, `2023.0820F`, `+Infinity` or `NaN`      |
+| `Double`  | `-123D`, `2023.0820D`, `+Infinity` or `NaN`    |
 | `Class`              | `C+ClassName`, like `C+java/lang/Object`                     |
+| The value of a variable | `V+VaribleName`, like`V+TACS` |
 
 ## IV. Initialization
 
@@ -80,17 +82,17 @@ There are three initializing strategies available:
 - **Standard strategy**: Accessing paths are parsed for every different inputs , and the parsed copies are cached until the inputs are discarded by the garbage collector.
 - **Strict Strategy**: Accessing paths are reinitialized each time they are used.
 
-As you may expect, from the first one to the last one, the reliability, flexibility and consistence of the behaviors of accessing paths are increasing, while the performance drops. Depending on the need, you can switch between these strategies via option `accessingPathInitStrategy`.
+As you may expect, from the first one to the last one, the reliability, flexibility and consistency of the behaviors of accessing paths are increasing, while the performance drops. Depending on the need, you can switch between these strategies via the option `accessingPathInitStrategy`.
 
 ## V. Exception & Errors
 
 All exceptions arising from using accessing paths are finally wrapped with an `AccessingFailureException`, along with which node it is from and its cause (if referable).
 
-If the exception have arose from using commands like `/entityfield`, you will see a descriptive message like this:
+If the exception has arose from using commands like `/entityfield`, you will see a descriptive message like this:
 
 > The value associated with the given key is not found! (in node #3, "<E+NEGATIVE>")
 
-But for obvious reasons, the message are shortened in HUDs and entity logs, in the form of `CAUSE@NODE_NUM`, like `NULL@1`, indicating a `NullPointException` was thrown from the second node, possibly because the output of the first node is null.
+But for obvious reasons, the messages are shortened in HUDs and entity logs, in the form of `CAUSE@NODE_NUM`, like `NULL@1`, indicating a `NullPointException` was thrown from the second node, possibly because the output of the first node is null.
 
 | Abbreviation            | Cause                                                        |
 | ----------------------- | ------------------------------------------------------------ |
