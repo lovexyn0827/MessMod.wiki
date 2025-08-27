@@ -34,8 +34,8 @@ Currently, there are 13 types of nodes available in accessing paths, as describe
 
 | Notation                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `!fieldName`                                                 | The value of the field with the given name. If a mapping is loaded, the name is mapped before used. |
-| `method<descriptor>(args)` or `method<argNum>(args)` or `method(args)` | The returned value of a method. To tell the game which method you want it to invoke and how the method is invoked, you can specify its name, its descriptor (like `(Ljava/lang/String;IDZZ)V`) or the number of the parameters, and the arguments. If there is only one method with the given name, the descriptor and the number of  parameters can be omitted. Some arguments should be wrapped by "`'`". If a mapping is loaded, the name and the descriptor is mapped before used. |
+| `!fieldName`                                                 | The value of the field with the given name. If a mapping is loaded, the name is deobfuscated before it is used. |
+| `method<descriptor>(args)` or `method<argNum>(args)` or `method(args)` | The returned value of a method. To tell the game which method you want it to invoke and how the method is invoked, you can specify its name, its descriptor (like `(Ljava/lang/String;IDZZ)V`) or the number of the parameters, and the arguments. If there is only one method with the given name, the descriptor and the number of parameters can be omitted. Some arguments should be wrapped by "`'`". If a mapping is loaded, the name and the descriptor are deobfuscated before used. |
 | `[n]`                                                        | The nth element in an array, a Collection or a Map.          |
 | `<key>`                                                      | The value associated with the given key in a Map             |
 | `size`                                                       | The size of an array, a String, a Collection or a Map.       |
@@ -44,7 +44,7 @@ Currently, there are 13 types of nodes available in accessing paths, as describe
 | `x`, `y`, or `z`                                             | A component of the given Vector (including `Vec3d`, `Vec3i`, `BlockPos`, and `ChunkPos`), or the coordination of the given entity or block entity. |
 | `class`                                                      | The class of the last input.                                 |
 | `(package/Class)`                                            | Cast the input as `package/Class`.                           |
-| `>package/Class::method`、 `>package/Class::method<argNum>(args)`或 `>package/Class::method<desc>(args)` | The return value of a method, but the method needn't be one of the last input's methods. If the first format is used, a method with the given name and a single parameter will be selected; when the method is invoked, the input will serve as the argument, and if the method is not static, the method will be invoked on the input. The meaning of the other two formats is similar to the method node, but special literal `_` representing the input itself is allowed in the argument list. |
+| `>package/Class::method`、 `>package/Class::method<argNum>(args)` or `>package/Class::method<desc>(args)` | The return value of a method, but the method needn't be one of the last input's methods. If the first format is used, a method with the given name and a single parameter will be selected; when the method is invoked, the input will serve as the argument, and if the method is not static, the method will be invoked on the input. The meaning of the other two formats is similar to the method node, but special literal `_` representing the input itself is allowed in the argument list. |
 | `nodeName`                                                   | The output of a custom node. Custom node is per se a named accessing path, which can be defined with `/accessingpath`。 |
 | `*literalNotation`                                           | The value of a literal. Note that if we use literal nodes somewhere, the output of nodes followed by it will be ignored completely. |
 
@@ -71,6 +71,7 @@ Literals are string representations of objects used as the key of Maps or the ar
 | `Double`  | `-123D`, `2023.0820D`, `+Infinity` or `NaN`    |
 | `Class`              | `C+ClassName`, like `C+java/lang/Object`                     |
 | The value of a variable | `V+VaribleName`, like`V+TACS` |
+| Array | `A+ClassName[dim1][dim2]...`, like `A+int[16]` |
 
 ## IV. Initialization
 
